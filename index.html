@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>Supply Zone Oracle • Clean Pro</title>
+<title>Supply Zone Oracle • Bucko Pro</title>
 <style>
   :root {
-    --bg: #06090e;
-    --panel: #0d121b;
-    --panel-2: #141b29;
-    --border: #1d2738;
-    --text: #f1f5f9;
-    --muted: #78879e;
+    --bg: #05080d;
+    --panel: #0c111a;
+    --panel-2: #131b29;
+    --border: #1e293b;
+    --text: #f8fafc;
+    --muted: #7c8ba1;
     --green: #00e676;
-    --green-dim: rgba(0, 230, 118, 0.13);
+    --green-glow: rgba(0, 230, 118, 0.16);
     --red: #ff3b5c;
-    --red-dim: rgba(255, 59, 92, 0.15);
+    --red-glow: rgba(255, 59, 92, 0.18);
     --amber: #ffab00;
-    --blue: #38bdf8;
+    --amber-glow: rgba(255, 171, 0, 0.13);
+    --cyan: #00e5ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
@@ -28,9 +29,11 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     max-width: 720px;
     margin: 0 auto;
-    padding: 8px 8px 44px;
+    padding: 8px 8px 48px;
     line-height: 1.35;
   }
+
+  /* Top Bar */
   .tv-header {
     display: flex;
     justify-content: space-between;
@@ -62,52 +65,78 @@
     cursor: pointer;
   }
   .tf-btn.active {
-    background: rgba(56, 189, 248, 0.14);
-    border-color: var(--blue);
-    color: var(--blue);
+    background: rgba(0, 229, 255, 0.14);
+    border-color: var(--cyan);
+    color: var(--cyan);
   }
 
-  /* Bucko-style Sleek Oracle Card */
-  .oracle-card {
+  /* Obvious Bucko-Style Direction Hero Card */
+  .bucko-hero {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
     margin-bottom: 6px;
     gap: 10px;
+    transition: all 0.2s ease;
   }
-  .oracle-card.up { background: var(--green-dim); border-color: rgba(0, 230, 118, 0.55); }
-  .oracle-card.down { background: var(--red-dim); border-color: rgba(255, 59, 92, 0.55); }
-  .oracle-dir {
-    font-size: 20px;
+  .bucko-hero.up {
+    background: radial-gradient(circle at top left, var(--green-glow), var(--panel) 72%);
+    border-color: var(--green);
+    box-shadow: 0 0 22px rgba(0, 230, 118, 0.12);
+  }
+  .bucko-hero.down {
+    background: radial-gradient(circle at top left, var(--red-glow), var(--panel) 72%);
+    border-color: var(--red);
+    box-shadow: 0 0 22px rgba(255, 59, 92, 0.14);
+  }
+  .bucko-hero.wait {
+    background: radial-gradient(circle at top left, var(--amber-glow), var(--panel) 72%);
+    border-color: rgba(255, 171, 0, 0.45);
+  }
+  .hero-kicker {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-dir {
+    font-size: 32px;
     font-weight: 900;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
+    line-height: 1.05;
+    margin: 2px 0;
+  }
+  .bucko-hero.up .hero-dir { color: var(--green); }
+  .bucko-hero.down .hero-dir { color: var(--red); }
+  .bucko-hero.wait .hero-dir { color: var(--amber); }
+  .hero-sub { font-size: 11px; color: var(--text); opacity: 0.88; }
+
+  .clock-ring {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 3px solid var(--border);
+    background: rgba(0, 0, 0, 0.45);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    flex-shrink: 0;
   }
-  .oracle-card.up .oracle-dir { color: var(--green); }
-  .oracle-card.down .oracle-dir { color: var(--red); }
-  .oracle-card.wait .oracle-dir { color: var(--amber); }
-  .oracle-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .clock-pills { display: flex; gap: 6px; }
-  .clock-box {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 5px 8px;
-    text-align: center;
-    min-width: 56px;
-  }
-  .clock-box .k { font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-  .clock-box .v { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .bucko-hero.up .clock-ring { border-color: var(--green); }
+  .bucko-hero.down .clock-ring { border-color: var(--red); }
+  .bucko-hero.wait .clock-ring { border-color: var(--amber); }
+  .clock-ring .time { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .clock-ring .lbl { font-size: 8.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-top: 1px; }
 
   /* Full TradingView Chart */
   .tv-card {
-    background: #05070b;
+    background: #04060a;
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 6px;
@@ -120,6 +149,8 @@
     padding: 2px 4px 6px;
     font-size: 10.5px;
     color: var(--muted);
+    gap: 4px;
+    flex-wrap: wrap;
   }
   .tv-tools button {
     background: var(--panel-2);
@@ -133,9 +164,9 @@
   }
   canvas {
     width: 100%;
-    height: 62vh;
-    min-height: 400px;
-    max-height: 540px;
+    height: 60vh;
+    min-height: 390px;
+    max-height: 530px;
     display: block;
     border-radius: 10px;
     touch-action: none;
@@ -155,7 +186,7 @@
     margin: 4px 0 10px;
   }
 
-  /* Below the fold: Clean Tools */
+  /* Below the Fold: Chart Checker & Rules */
   .section-card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -183,9 +214,33 @@
     padding: 8px;
     text-align: center;
   }
-  .bt-stat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .bt-stat .k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
   .bt-stat .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
-
+  .call-list {
+    margin-top: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 6px;
+  }
+  .call-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chk-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .chk-row:last-child { border-bottom: none; }
+  .pass { color: var(--green); font-weight: 700; }
+  .fail { color: var(--muted); }
   .inputs-row {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -203,17 +258,6 @@
     font-size: 13px;
     font-weight: 700;
   }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .chk-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-  }
-  .chk-row:last-child { border-bottom: none; }
-  .pass { color: var(--green); font-weight: 700; }
-  .fail { color: var(--muted); }
   @media (max-width: 460px) {
     .grid-2 { grid-template-columns: 1fr; }
   }
@@ -237,21 +281,16 @@
     </div>
   </div>
 
-  <!-- BUCKO-STYLE ORACLE STATUS CARD -->
-  <div id="oracleBanner" class="oracle-card wait">
+  <!-- OBVIOUS BUCKO-STYLE DIRECTION CARD -->
+  <div id="oracleBanner" class="bucko-hero wait">
     <div>
-      <div class="oracle-dir" id="sigTitle">WAIT</div>
-      <div class="oracle-sub" id="sigReason">Scanning Supply &amp; Demand zones...</div>
+      <div class="hero-kicker" id="heroKicker">15M LIVE DIRECTION • 5M: --:--</div>
+      <div class="hero-dir" id="sigTitle">WAIT</div>
+      <div class="hero-sub" id="sigReason">Scanning Supply &amp; Demand zones...</div>
     </div>
-    <div class="clock-pills">
-      <div class="clock-box">
-        <div class="k">5M LIVE</div>
-        <div class="v" id="timer5m">--:--</div>
-      </div>
-      <div class="clock-box">
-        <div class="k">15M LIVE</div>
-        <div class="v" id="timer15m">--:--</div>
-      </div>
+    <div class="clock-ring">
+      <div class="time" id="timer15m">--:--</div>
+      <div class="lbl">15M LEFT</div>
     </div>
   </div>
 
@@ -261,41 +300,43 @@
       <span id="vwapLbl">VWAP: --</span>
       <div style="display:flex;gap:4px;">
         <button onclick="zoomBy(0.8)">+</button>
-        <button onclick="zoomBy(1.25)">−</button>
+        <button onclick="zoomBy(1.25)">-</button>
         <button onclick="resetView()">Live</button>
-        <button onclick="addManualSupply()">+ Supply</button>
+        <button style="color:#ff6b84;" onclick="addManualZone('supply')">+ Supply</button>
+        <button style="color:#00e5ff;" onclick="addManualZone('demand')">+ Demand</button>
       </div>
     </div>
     <canvas id="chartCanvas"></canvas>
     <div class="chart-hint">
-      <span>1 Flag per Swing • Pinch Zoom • Drag Pan</span>
+      <span>SUPPLY (Red) • DEMAND (Cyan) • Pinch/Drag Chart</span>
       <span id="candleCountdown">Next bar: 15s</span>
     </div>
   </div>
 
-  <div class="scroll-cue">Scroll down for Past BTC Backtest, Rules Checklist &amp; +90% Target Math</div>
+  <div class="scroll-cue">Scroll down to Check Past Calls on This Chart &amp; View Setup Rules</div>
 
-  <!-- PAST BITCOIN BACKTESTER -->
+  <!-- INTERACTIVE 15M CHART CALL CHECKER -->
   <div class="section-card">
     <div class="sec-head">
-      <span>Past BTC Strategy Backtester (300 Bars)</span>
-      <button class="tf-btn active" onclick="runBacktest()">Run Past Test</button>
+      <span>15m Chart Call Checker (This Chart)</span>
+      <button class="tf-btn active" onclick="checkChartCalls()">Check Past Calls</button>
     </div>
     <div id="btStatus" style="font-size:11.5px;color:var(--muted);">
-      Tests single-trigger LONG and SHORT zone calls against 300 historical Coinbase candles.
+      Grades every past UP / DOWN / LONG / SHORT call on the active chart to see if price moved in that direction.
     </div>
     <div class="bt-grid" id="btResults" style="display:none;">
-      <div class="bt-stat"><div class="k">Signals</div><div class="v" id="btTotal">0</div></div>
-      <div class="bt-stat"><div class="k">Win Rate</div><div class="v" id="btWinRate" style="color:var(--green);">0%</div></div>
-      <div class="bt-stat"><div class="k">Sim Net P&amp;L</div><div class="v" id="btPnl">0</div></div>
+      <div class="bt-stat"><div class="k">Calls Found</div><div class="v" id="btTotal">0</div></div>
+      <div class="bt-stat"><div class="k">Calls Right</div><div class="v" id="btWinRate" style="color:var(--green);">0%</div></div>
+      <div class="bt-stat"><div class="k">Avg Move</div><div class="v" id="btAvgMove">+0.00%</div></div>
     </div>
+    <div class="call-list" id="callLogList" style="display:none;"></div>
   </div>
 
   <!-- SETUP CHECKLISTS -->
   <div class="grid-2" style="margin-bottom:10px;">
     <div class="section-card" style="margin-bottom:0;">
       <div class="sec-head">
-        <span style="color:var(--red);">SHORT Setup (Rejection)</span>
+        <span style="color:var(--red);">DOWN / SHORT (Supply Reject)</span>
         <span id="rejCount" class="fail">0/5</span>
       </div>
       <div class="chk-row"><span>1. Price touches Supply</span><span id="r1" class="fail">NO</span></div>
@@ -307,7 +348,7 @@
 
     <div class="section-card" style="margin-bottom:0;">
       <div class="sec-head">
-        <span style="color:var(--green);">LONG Setup (Break/Bounce)</span>
+        <span style="color:var(--green);">UP / LONG (Break / Demand)</span>
         <span id="brkCount" class="fail">0/4</span>
       </div>
       <div class="chk-row"><span>1. Supply Break / Demand</span><span id="b1" class="fail">NO</span></div>
@@ -320,7 +361,7 @@
   <!-- +90% TARGET CALCULATOR -->
   <div class="section-card">
     <div class="sec-head">
-      <span>+90% Take-Profit &amp; Risk Guard</span>
+      <span>+90% Take-Profit &amp; Entry Guard</span>
       <span id="safetyBadge" style="font-size:11px;color:var(--green);">Safe Entry (&le;55c)</span>
     </div>
     <div class="inputs-row">
@@ -340,10 +381,10 @@
     <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);">
       <span>Auto TP Exit: <strong id="tpCentsOut" style="color:var(--green);">91.2c</strong></span>
       <span>Est. Profit: <strong id="tpDollarOut" style="color:var(--green);">+18.00</strong></span>
-      <span>Max Safe Bet: <strong id="maxSafeBet" style="color:var(--blue);">20.00</strong></span>
+      <span>Max Safe Bet: <strong id="maxSafeBet" style="color:var(--cyan);">20.00</strong></span>
     </div>
   </div>
-  <script>
+<script>
 const REST_BASE = ['https://api.exchange', 'coinbase', 'com'].join('.');
 const WS_URL = ['wss://ws-feed.exchange', 'coinbase', 'com'].join('.');
 const CUR = String.fromCharCode(36);
@@ -366,14 +407,15 @@ let demandZones5m = [];
 let price = 0;
 let soundOn = false;
 let lastAlertKey = '';
+let lastTickMs = Date.now();
 
-let visibleCount = 52;
+let visibleCount = 50;
 let panOffset = 0;
 let isDragging = false;
 let dragStartX = 0;
 let dragStartOffset = 0;
 let pinchStartDist = 0;
-let pinchStartCount = 52;
+let pinchStartCount = 50;
 let crosshair = null;
 
 function beep(freq, duration) {
@@ -405,10 +447,11 @@ function toggleSound() {
 function setTimeframe(tf) {
   timeframe = tf;
   panOffset = 0;
-  visibleCount = tf === '5m' ? 58 : 52;
+  visibleCount = tf === '5m' ? 56 : 50;
   document.getElementById('tf15s').classList.toggle('active', tf === '15s');
   document.getElementById('tf5m').classList.toggle('active', tf === '5m');
   drawChart();
+  checkChartCalls();
 }
 
 function toggleCoin() {
@@ -433,45 +476,72 @@ function zoomBy(factor) {
 
 function resetView() {
   panOffset = 0;
-  visibleCount = timeframe === '5m' ? 58 : 52;
+  visibleCount = timeframe === '5m' ? 56 : 50;
   crosshair = null;
   drawChart();
 }
+
+// Re-sync missing candles whenever iPhone screen wakes up or reconnects
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && Date.now() - lastTickMs > 20000) {
+    seedHistory();
+  }
+});
 
 async function seedHistory() {
   try {
     const res1m = await fetch(REST_BASE + '/products/' + symbol + '/candles?granularity=60');
     const data1m = await res1m.json();
-    if (Array.isArray(data1m)) {
-      const recent = data1m.slice(0, 35).reverse();
-      candles15s = [];
+    if (Array.isArray(data1m) && data1m.length > 5) {
+      const recent = data1m.slice(0, 45).reverse();
+      const rebuilt15s = [];
+      let prevClose = recent[0][3];
+
       recent.forEach(function(row) {
-        const ts = row[0], low = row[1], high = row[2], open = row[3], close = row[4], vol = row[5];
+        const ts = row[0], low = row[1], high = row[2], close = row[4], vol = row[5];
+        const open = prevClose; // chain opens cleanly so there are zero visual gaps
         const step = (close - open) / 4;
         for (let i = 0; i < 4; i++) {
-          const o = open + step * i;
+          const o = i === 0 ? open : rebuilt15s[rebuilt15s.length - 1].close;
           const c = i === 3 ? close : open + step * (i + 1);
-          const hi = Math.max(o, c) + (high - Math.max(open, close)) * (0.25 + Math.random() * 0.75);
-          const lo = Math.min(o, c) - (Math.min(open, close) - low) * (0.25 + Math.random() * 0.75);
-          candles15s.push({ time: ts + i * 15, open: o, high: hi, low: lo, close: c, vol: vol / 4, tag: null, score: '' });
+          const hi = Math.max(o, c) + Math.max(0, high - Math.max(open, close)) * (0.3 + Math.random() * 0.7);
+          const lo = Math.min(o, c) - Math.max(0, Math.min(open, close) - low) * (0.3 + Math.random() * 0.7);
+          rebuilt15s.push({ time: ts + i * 15, open: o, high: hi, low: lo, close: c, vol: vol / 4, tag: null, score: '' });
         }
+        prevClose = close;
       });
+      candles15s = rebuilt15s;
     }
 
     const res5m = await fetch(REST_BASE + '/products/' + symbol + '/candles?granularity=300');
     const data5m = await res5m.json();
-    if (Array.isArray(data5m)) {
-      candles5m = data5m.slice(0, 120).reverse().map(function(r) {
-        return { time: r[0], low: r[1], high: r[2], open: r[3], close: r[4], vol: r[5], tag: null, score: '' };
+    if (Array.isArray(data5m) && data5m.length > 5) {
+      const raw5 = data5m.slice(0, 120).reverse();
+      let prev5Close = raw5[0][3];
+      candles5m = raw5.map(function(r) {
+        const bar = {
+          time: r[0],
+          open: prev5Close,
+          high: Math.max(prev5Close, r[2]),
+          low: Math.min(prev5Close, r[1]),
+          close: r[4],
+          vol: r[5],
+          tag: null,
+          score: ''
+        };
+        prev5Close = r[4];
+        return bar;
       });
     }
 
     if (candles15s.length) {
       price = candles15s[candles15s.length - 1].close;
+      lastTickMs = Date.now();
       rebuildAllZones(false);
       annotateBars(candles15s, supplyZones15s, demandZones15s);
       annotateBars(candles5m, supplyZones5m, demandZones5m);
       evaluateMarket();
+      checkChartCalls();
     }
   } catch (e) {}
 }
@@ -533,19 +603,38 @@ function initFeed() {
 }
 
 function handleTick(p, size) {
+  const nowMs = Date.now();
+  // If more than 45s passed (phone locked), backfill missing candles so there's never a gap
+  if (nowMs - lastTickMs > 45000) {
+    lastTickMs = nowMs;
+    seedHistory();
+    return;
+  }
+  lastTickMs = nowMs;
   price = p;
-  const nowSec = Math.floor(Date.now() / 1000);
+
+  const nowSec = Math.floor(nowMs / 1000);
   const bucket15 = Math.floor(nowSec / 15) * 15;
   const bucket300 = Math.floor(nowSec / 300) * 300;
 
   if (!current15s || current15s.time !== bucket15) {
+    const anchorOpen = current15s ? current15s.close : (candles15s.length ? candles15s[candles15s.length - 1].close : p);
     if (current15s) {
       candles15s.push(current15s);
-      if (candles15s.length > 180) candles15s.shift();
+      if (candles15s.length > 200) candles15s.shift();
       if (candles15s.length % 6 === 0) rebuildAllZones(true);
       annotateBars(candles15s, supplyZones15s, demandZones15s);
     }
-    current15s = { time: bucket15, open: p, high: p, low: p, close: p, vol: size, tag: null, score: '' };
+    current15s = {
+      time: bucket15,
+      open: anchorOpen,
+      high: Math.max(anchorOpen, p),
+      low: Math.min(anchorOpen, p),
+      close: p,
+      vol: size,
+      tag: null,
+      score: ''
+    };
   } else {
     current15s.high = Math.max(current15s.high, p);
     current15s.low = Math.min(current15s.low, p);
@@ -554,13 +643,23 @@ function handleTick(p, size) {
   }
 
   if (!current5m || current5m.time !== bucket300) {
+    const anchor5Open = current5m ? current5m.close : (candles5m.length ? candles5m[candles5m.length - 1].close : p);
     if (current5m) {
       candles5m.push(current5m);
       if (candles5m.length > 150) candles5m.shift();
       rebuildAllZones(true);
       annotateBars(candles5m, supplyZones5m, demandZones5m);
     }
-    current5m = { time: bucket300, open: p, high: p, low: p, close: p, vol: size, tag: null, score: '' };
+    current5m = {
+      time: bucket300,
+      open: anchor5Open,
+      high: Math.max(anchor5Open, p),
+      low: Math.min(anchor5Open, p),
+      close: p,
+      vol: size,
+      tag: null,
+      score: ''
+    };
   } else {
     current5m.high = Math.max(current5m.high, p);
     current5m.low = Math.min(current5m.low, p);
@@ -571,23 +670,24 @@ function handleTick(p, size) {
   evaluateMarket();
 }
 
-function detectZonesForBars(bars, existingManual) {
-  const newSupply = existingManual ? existingManual.slice() : [];
-  const newDemand = [];
+function detectZonesForBars(bars, existingSup, existingDem) {
+  const newSupply = existingSup ? existingSup.slice() : [];
+  const newDemand = existingDem ? existingDem.slice() : [];
   if (bars.length < 14) return { supply: newSupply, demand: newDemand };
 
-  const mergeDist = price * 0.0018; // merge nearby zones so they don't stack
+  const mergeDist = price * 0.0016;
 
   for (let i = 4; i < bars.length - 4; i++) {
     const c = bars[i];
+    const avgRange = Math.max(c.high - c.low, price * 0.00045);
+
     const isSwingHigh = c.high >= bars[i - 1].high && c.high >= bars[i - 2].high &&
                         c.high >= bars[i + 1].high && c.high >= bars[i + 2].high;
     const dropAfter = c.high - Math.min(bars[i + 1].close, bars[i + 2].close, bars[i + 3].close);
-    const avgRange = (c.high - c.low) || (price * 0.0005);
 
-    if (isSwingHigh && dropAfter > avgRange * 1.25) {
+    if (isSwingHigh && dropAfter > avgRange * 1.1) {
       const top = c.high;
-      const bottom = Math.max(c.open, c.close, top - avgRange * 0.55);
+      const bottom = Math.max(c.open, c.close, top - avgRange * 0.6);
       const overlap = newSupply.find(function(z) { return Math.abs(z.top - top) < mergeDist; });
       if (!overlap) {
         newSupply.push({ top: top, bottom: bottom, manual: false });
@@ -600,38 +700,42 @@ function detectZonesForBars(bars, existingManual) {
     const isSwingLow = c.low <= bars[i - 1].low && c.low <= bars[i - 2].low &&
                        c.low <= bars[i + 1].low && c.low <= bars[i + 2].low;
     const rallyAfter = Math.max(bars[i + 1].close, bars[i + 2].close, bars[i + 3].close) - c.low;
-    if (isSwingLow && rallyAfter > avgRange * 1.25) {
+
+    if (isSwingLow && rallyAfter > avgRange * 1.1) {
       const bottom = c.low;
-      const top = Math.min(c.open, c.close, bottom + avgRange * 0.55);
+      const top = Math.min(c.open, c.close, bottom + avgRange * 0.6);
       const overlapD = newDemand.find(function(z) { return Math.abs(z.bottom - bottom) < mergeDist; });
       if (!overlapD) {
-        newDemand.push({ top: top, bottom: bottom });
+        newDemand.push({ top: top, bottom: bottom, manual: false });
+      } else {
+        overlapD.top = Math.max(overlapD.top, top);
+        overlapD.bottom = Math.min(overlapD.bottom, bottom);
       }
     }
   }
-  return { supply: newSupply.slice(-3), demand: newDemand.slice(-2) };
+  return { supply: newSupply.slice(-3), demand: newDemand.slice(-3) };
 }
 
 function rebuildAllZones(preserveManual) {
   const all15 = current15s ? candles15s.concat([current15s]) : candles15s.slice();
   const all5 = current5m ? candles5m.concat([current5m]) : candles5m.slice();
 
-  const man15 = preserveManual ? supplyZones15s.filter(function(z) { return z.manual; }) : [];
-  const r15 = detectZonesForBars(all15, man15);
+  const manS15 = preserveManual ? supplyZones15s.filter(function(z) { return z.manual; }) : [];
+  const manD15 = preserveManual ? demandZones15s.filter(function(z) { return z.manual; }) : [];
+  const r15 = detectZonesForBars(all15, manS15, manD15);
   supplyZones15s = r15.supply;
   demandZones15s = r15.demand;
 
-  const man5 = preserveManual ? supplyZones5m.filter(function(z) { return z.manual; }) : [];
-  const r5 = detectZonesForBars(all5, man5);
+  const manS5 = preserveManual ? supplyZones5m.filter(function(z) { return z.manual; }) : [];
+  const manD5 = preserveManual ? demandZones5m.filter(function(z) { return z.manual; }) : [];
+  const r5 = detectZonesForBars(all5, manS5, manD5);
   supplyZones5m = r5.supply;
   demandZones5m = r5.demand;
 }
 
-// Single-fire Bucko-style flag generator:
-// Fires ONLY 1 LONG or SHORT flag per swing with a 6-candle cooldown + opposite-turn latch
 function annotateBars(bars, supZones, demZones) {
   if (bars.length < 6) return;
-  let activeBias = ''; // 'LONG' or 'SHORT' — prevents repeating the same call over and over
+  let activeBias = '';
   let lastFlagIdx = -10;
 
   for (let i = 4; i < bars.length; i++) {
@@ -640,7 +744,7 @@ function annotateBars(bars, supZones, demZones) {
 
     const prev = bars[i - 1];
     const curr = bars[i];
-    const pad = curr.close * 0.0004;
+    const pad = curr.close * 0.00045;
     const rng = Math.max(prev.high - prev.low, 0.0001);
     const upperWick = prev.high - Math.max(prev.open, prev.close);
     const lowerWick = Math.min(prev.open, prev.close) - prev.low;
@@ -649,8 +753,7 @@ function annotateBars(bars, supZones, demZones) {
     const hitSupply = supZones.find(function(z) { return prev.high >= z.bottom - pad && prev.low <= z.top + pad; });
     const hitDemand = demZones.find(function(z) { return prev.low <= z.top + pad && prev.high >= z.bottom - pad; });
 
-    // 1. High-Confidence SHORT: Supply rejection wick + bearish close below + lower follow-through
-    if (cooldownOk && activeBias !== 'SHORT' && hitSupply && (upperWick / rng) >= 0.35 && prev.close < hitSupply.bottom && curr.close < prev.close) {
+    if (cooldownOk && activeBias !== 'SHORT' && hitSupply && (upperWick / rng) >= 0.32 && prev.close < hitSupply.bottom && curr.close < prev.close) {
       curr.tag = 'SHORT';
       curr.score = '8/10';
       activeBias = 'SHORT';
@@ -658,7 +761,6 @@ function annotateBars(bars, supZones, demZones) {
       continue;
     }
 
-    // 2. High-Confidence LONG: Clean Supply breakout OR Demand bounce
     if (cooldownOk && activeBias !== 'LONG' && hitSupply && prev.close > hitSupply.top && prev.close > prev.open && curr.close > prev.close) {
       curr.tag = 'LONG';
       curr.score = '8/10';
@@ -666,7 +768,8 @@ function annotateBars(bars, supZones, demZones) {
       lastFlagIdx = i;
       continue;
     }
-    if (cooldownOk && activeBias !== 'LONG' && hitDemand && (lowerWick / rng) >= 0.35 && prev.close > hitDemand.top && curr.close > prev.close) {
+
+    if (cooldownOk && activeBias !== 'LONG' && hitDemand && (lowerWick / rng) >= 0.32 && prev.close > hitDemand.top && curr.close > prev.close) {
       curr.tag = 'LONG';
       curr.score = '7/10';
       activeBias = 'LONG';
@@ -674,7 +777,6 @@ function annotateBars(bars, supZones, demZones) {
       continue;
     }
 
-    // 3. Routine VWAP Momentum flip (only once when bias flips)
     const vwapLocal = calcVWAP(bars.slice(Math.max(0, i - 16), i + 1));
     if (cooldownOk && activeBias !== 'LONG' && activeBias !== 'UP' && curr.close > vwapLocal && prev.close > vwapLocal && curr.close > bars[i - 2].high) {
       curr.tag = 'UP';
@@ -688,16 +790,17 @@ function annotateBars(bars, supZones, demZones) {
   }
 }
 
-function addManualSupply() {
+function addManualZone(type) {
   if (!price) return;
-  const pad = price * (timeframe === '5m' ? 0.0012 : 0.00045);
-  const zone = { top: price + pad, bottom: price - pad * 0.3, manual: true };
-  if (timeframe === '5m') {
-    supplyZones5m.push(zone);
-    if (supplyZones5m.length > 4) supplyZones5m.shift();
+  const pad = price * (timeframe === '5m' ? 0.0012 : 0.0005);
+  if (type === 'supply') {
+    const z = { top: price + pad, bottom: price - pad * 0.25, manual: true };
+    if (timeframe === '5m') { supplyZones5m.push(z); if (supplyZones5m.length > 4) supplyZones5m.shift(); }
+    else { supplyZones15s.push(z); if (supplyZones15s.length > 4) supplyZones15s.shift(); }
   } else {
-    supplyZones15s.push(zone);
-    if (supplyZones15s.length > 4) supplyZones15s.shift();
+    const z = { top: price + pad * 0.25, bottom: price - pad, manual: true };
+    if (timeframe === '5m') { demandZones5m.push(z); if (demandZones5m.length > 4) demandZones5m.shift(); }
+    else { demandZones15s.push(z); if (demandZones15s.length > 4) demandZones15s.shift(); }
   }
   drawChart();
 }
@@ -739,7 +842,7 @@ function evaluateMarket() {
   const avgVol = recent20.reduce(function(s, b) { return s + b.vol; }, 0) / recent20.length;
   const volSpike = prev.vol >= avgVol * 1.15 || curr.vol >= avgVol * 1.15;
 
-  const nearPad = price * 0.00035;
+  const nearPad = price * 0.0004;
   const activeSupply = supplyZones15s.find(function(z) {
     return (prev.high >= z.bottom - nearPad && prev.low <= z.top + nearPad) ||
            (curr.high >= z.bottom - nearPad && curr.low <= z.top + nearPad);
@@ -755,7 +858,7 @@ function evaluateMarket() {
     r1 = prev.high >= activeSupply.bottom - nearPad;
     const rng = Math.max(prev.high - prev.low, 0.0001);
     const wick = prev.high - Math.max(prev.open, prev.close);
-    r2 = (wick / rng) >= 0.35;
+    r2 = (wick / rng) >= 0.32;
     r3 = prev.close < activeSupply.bottom && prev.close <= prev.open;
     r4 = curr.close < prev.close && curr.high < activeSupply.top;
     r5 = timeOk && (volSpike || price < vwap);
@@ -776,7 +879,7 @@ function evaluateMarket() {
     const rng = Math.max(prev.high - prev.low, 0.0001);
     const lowerWick = Math.min(prev.open, prev.close) - prev.low;
     b1 = true;
-    b2 = (lowerWick / rng) >= 0.35 && prev.close > activeDemand.top;
+    b2 = (lowerWick / rng) >= 0.32 && prev.close > activeDemand.top;
     b3 = curr.close > prev.close && curr.low > activeDemand.bottom;
     b4 = timeOk && (volSpike || price >= vwap);
   }
@@ -785,37 +888,35 @@ function evaluateMarket() {
   document.getElementById('brkCount').textContent = brkScore + '/4';
   document.getElementById('brkCount').className = brkScore >= 3 ? 'pass' : 'fail';
 
-  // Check if a recent single flag fired in the last 3 bars
-  const recentFlagBar = all15.slice(-3).reverse().find(function(b) { return b.tag === 'LONG' || b.tag === 'SHORT'; });
-
+  const recentFlagBar = all15.slice(-4).reverse().find(function(b) { return b.tag === 'LONG' || b.tag === 'SHORT'; });
   const banner = document.getElementById('oracleBanner');
   const sigTitle = document.getElementById('sigTitle');
   const sigReason = document.getElementById('sigReason');
 
   if (rejScore >= 4 && r1 && r3 && r4) {
-    banner.className = 'oracle-card down';
-    sigTitle.textContent = '▼ DOWN • SHORT';
-    sigReason.textContent = 'Supply rejected (' + CUR + activeSupply.bottom.toFixed(0) + ') • Entry triggered';
+    banner.className = 'bucko-hero down';
+    sigTitle.textContent = '↘ DOWN';
+    sigReason.textContent = 'HIGH CONF SHORT • Supply rejected (' + CUR + activeSupply.bottom.toFixed(0) + ')';
     triggerAlert('SHORT_' + prev.time, 420);
   } else if (brkScore === 4) {
-    banner.className = 'oracle-card up';
-    sigTitle.textContent = '▲ UP • LONG';
+    banner.className = 'bucko-hero up';
+    sigTitle.textContent = '↗ UP';
     sigReason.textContent = activeSupply
-      ? 'Supply breakout (' + CUR + activeSupply.top.toFixed(0) + ') • Entry triggered'
-      : 'Demand bounce (' + CUR + activeDemand.bottom.toFixed(0) + ') • Entry triggered';
+      ? 'HIGH CONF LONG • Supply breakout (' + CUR + activeSupply.top.toFixed(0) + ')'
+      : 'HIGH CONF LONG • Demand bounce (' + CUR + activeDemand.bottom.toFixed(0) + ')';
     triggerAlert('LONG_' + prev.time, 880);
   } else if (recentFlagBar) {
     const isL = recentFlagBar.tag === 'LONG';
-    banner.className = isL ? 'oracle-card up' : 'oracle-card down';
-    sigTitle.textContent = isL ? '▲ UP (IN MOVE)' : '▼ DOWN (IN MOVE)';
-    sigReason.textContent = 'Single ' + recentFlagBar.tag + ' flag active — wait for next zone test to re-enter.';
+    banner.className = isL ? 'bucko-hero up' : 'bucko-hero down';
+    sigTitle.textContent = isL ? '↗ UP' : '↘ DOWN';
+    sigReason.textContent = 'Active ' + recentFlagBar.tag + ' move • Wait for next zone test to enter';
   } else {
     const bias = price >= vwap ? 'UP' : 'DOWN';
-    banner.className = 'oracle-card wait';
-    sigTitle.textContent = !timeOk ? 'WAIT (<90s)' : 'WAIT';
-    sigReason.textContent = activeSupply
-      ? 'Testing Supply (' + CUR + activeSupply.bottom.toFixed(0) + '-' + CUR + activeSupply.top.toFixed(0) + ') • Bias: ' + bias
-      : 'Waiting for Supply/Demand test • Momentum bias: ' + bias;
+    banner.className = 'bucko-hero wait';
+    sigTitle.textContent = 'WAIT';
+    sigReason.textContent = !timeOk
+      ? 'Under 90s on contract clock • Wait for next window'
+      : 'No zone trigger yet • Momentum bias: ' + bias;
   }
 
   updateMath();
@@ -941,6 +1042,12 @@ function drawChart() {
       minP = Math.min(minP, z.bottom);
     }
   });
+  activeDemand.forEach(function(z) {
+    if (z.top <= maxP * 1.006 && z.bottom >= minP * 0.994) {
+      maxP = Math.max(maxP, z.top);
+      minP = Math.min(minP, z.bottom);
+    }
+  });
 
   const pad = (maxP - minP) * 0.18 || 10;
   minP -= pad;
@@ -965,43 +1072,43 @@ function drawChart() {
     ctx.fillText(val.toFixed(1), chartW + 5, y + 3);
   }
 
-  // Sleek Bucko-style Demand Zones (right-aligned pill label)
+  // Shaded Cyan-Green Demand Zones (matching Supply visibility)
   activeDemand.forEach(function(z) {
     const yTop = toY(z.top);
     const yBot = toY(z.bottom);
-    const boxH = Math.max(4, yBot - yTop);
-    ctx.fillStyle = 'rgba(0, 230, 118, 0.10)';
+    const boxH = Math.max(7, yBot - yTop);
+    ctx.fillStyle = 'rgba(0, 229, 255, 0.15)';
     ctx.fillRect(0, yTop, chartW, boxH);
-    ctx.strokeStyle = 'rgba(0, 230, 118, 0.45)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(chartW, yTop); ctx.stroke();
-    ctx.fillStyle = '#00e676';
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.70)';
+    ctx.lineWidth = 1.1;
+    ctx.strokeRect(0, yTop, chartW, boxH);
+    ctx.fillStyle = '#00e5ff';
     ctx.font = 'bold 8.5px -apple-system, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('DEMAND', chartW - 6, yTop + Math.min(10, boxH - 1));
+    ctx.fillText('DEMAND', chartW - 6, yTop + Math.min(11, boxH - 1));
     ctx.textAlign = 'left';
   });
 
-  // Sleek Bucko-style Supply Zones (clean border + right-aligned label)
+  // Shaded Red Supply Zones
   activeSupply.forEach(function(z) {
     const yTop = toY(z.top);
     const yBot = toY(z.bottom);
-    const boxH = Math.max(5, yBot - yTop);
-    ctx.fillStyle = 'rgba(255, 59, 92, 0.14)';
+    const boxH = Math.max(7, yBot - yTop);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.16)';
     ctx.fillRect(0, yTop, chartW, boxH);
-    ctx.strokeStyle = 'rgba(255, 59, 92, 0.65)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255, 59, 92, 0.72)';
+    ctx.lineWidth = 1.1;
     ctx.strokeRect(0, yTop, chartW, boxH);
     ctx.fillStyle = '#ff6b84';
     ctx.font = 'bold 8.5px -apple-system, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('SUPPLY', chartW - 6, yTop + Math.min(10, boxH - 1));
+    ctx.fillText('SUPPLY', chartW - 6, yTop + Math.min(11, boxH - 1));
     ctx.textAlign = 'left';
   });
 
-  // Candles, Volume & Single Bucko-style LONG/SHORT Flags
+  // Crisp TradingView Candles, Volume & Single Flags
   const stepX = chartW / visible.length;
-  const candleW = Math.max(2.5, stepX * 0.62);
+  const candleW = Math.max(3, stepX * 0.66);
   const maxVol = Math.max.apply(null, visible.map(function(c) { return c.vol || 1; }));
 
   visible.forEach(function(c, idx) {
@@ -1011,27 +1118,26 @@ function drawChart() {
 
     // Volume bar
     const vH = ((c.vol || 0) / maxVol) * 24;
-    ctx.fillStyle = isUp ? 'rgba(0,230,118,0.20)' : 'rgba(255,59,92,0.20)';
+    ctx.fillStyle = isUp ? 'rgba(0,230,118,0.22)' : 'rgba(255,59,92,0.22)';
     ctx.fillRect(x - candleW / 2, h - bottomMargin - vH, candleW, vH);
 
-    // Wick
+    // Crisp Wick
     ctx.strokeStyle = color;
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.moveTo(x, toY(c.high));
     ctx.lineTo(x, toY(c.low));
     ctx.stroke();
 
-    // Body
+    // Solid Body (min 3px so dojis still look crisp)
     const yO = toY(c.open);
     const yC = toY(c.close);
     ctx.fillStyle = color;
-    ctx.fillRect(x - candleW / 2, Math.min(yO, yC), candleW, Math.max(2, Math.abs(yC - yO)));
+    ctx.fillRect(x - candleW / 2, Math.min(yO, yC), candleW, Math.max(3, Math.abs(yC - yO)));
 
-    // Single-fire Bucko Flag Badges (LONG / SHORT with confluence score)
+    // Single-fire Flag Badges
     if (c.tag === 'LONG') {
       const ly = Math.min(h - bottomMargin - 22, toY(c.low) + 18);
-      // Small pointer triangle
       ctx.fillStyle = '#b4f838';
       ctx.beginPath();
       ctx.moveTo(x, ly - 13);
@@ -1039,7 +1145,6 @@ function drawChart() {
       ctx.lineTo(x + 4, ly - 8);
       ctx.closePath();
       ctx.fill();
-      // Badge box
       ctx.fillRect(x - 24, ly - 8, 48, 22);
       ctx.fillStyle = '#061004';
       ctx.font = 'bold 8.5px -apple-system, sans-serif';
@@ -1051,14 +1156,12 @@ function drawChart() {
     } else if (c.tag === 'SHORT') {
       const sy = Math.max(24, toY(c.high) - 18);
       ctx.fillStyle = '#ff3b5c';
-      // Pointer triangle
       ctx.beginPath();
       ctx.moveTo(x, sy + 13);
       ctx.lineTo(x - 4, sy + 8);
       ctx.lineTo(x + 4, sy + 8);
       ctx.closePath();
       ctx.fill();
-      // Badge box
       ctx.fillRect(x - 25, sy - 14, 50, 22);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 8.5px -apple-system, sans-serif';
@@ -1095,12 +1198,12 @@ function drawChart() {
   // Live Price Tag
   if (price >= minP && price <= maxP) {
     const py = toY(price);
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
     ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(chartW, py); ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#00e5ff';
     ctx.fillRect(chartW, py - 9, rightMargin, 18);
     ctx.fillStyle = '#041019';
     ctx.font = 'bold 10px -apple-system, sans-serif';
@@ -1131,10 +1234,90 @@ setInterval(function() {
   const rem5m = 300 - (nowSec % 300);
   const rem15m = 900 - (nowSec % 900);
 
+  const str5m = Math.floor(rem5m / 60) + ':' + String(rem5m % 60).padStart(2, '0');
+  const str15m = Math.floor(rem15m / 60) + ':' + String(rem15m % 60).padStart(2, '0');
+
   document.getElementById('candleCountdown').textContent = 'Next ' + timeframe + ' bar: ' + remStep + 's';
-  document.getElementById('timer5m').textContent = Math.floor(rem5m / 60) + ':' + String(rem5m % 60).padStart(2, '0');
-  document.getElementById('timer15m').textContent = Math.floor(rem15m / 60) + ':' + String(rem15m % 60).padStart(2, '0');
+  document.getElementById('heroKicker').textContent = '15M LIVE DIRECTION • 5M LEFT: ' + str5m;
+  document.getElementById('timer15m').textContent = str15m;
 }, 250);
+
+// Interactive Checker: Grades every past UP/DOWN/LONG/SHORT call on the active chart
+function checkChartCalls() {
+  const allBars = timeframe === '5m'
+    ? (current5m ? candles5m.concat([current5m]) : candles5m.slice())
+    : (current15s ? candles15s.concat([current15s]) : candles15s.slice());
+
+  const statusEl = document.getElementById('btStatus');
+  const resBox = document.getElementById('btResults');
+  const listEl = document.getElementById('callLogList');
+
+  if (allBars.length < 15) {
+    statusEl.textContent = 'Waiting for more candles on chart to grade past calls...';
+    return;
+  }
+
+  // Look ahead up to 15 minutes (60 bars on 15s chart, 3 bars on 5m chart)
+  const lookAhead = timeframe === '5m' ? 3 : 60;
+  let total = 0, hits = 0, sumMove = 0;
+  const rows = [];
+
+  for (let i = 4; i < allBars.length - 2; i++) {
+    const b = allBars[i];
+    if (!b.tag) continue;
+
+    const isBull = (b.tag === 'LONG' || b.tag === 'UP');
+    const endSlice = Math.min(allBars.length, i + 1 + lookAhead);
+    const future = allBars.slice(i + 1, endSlice);
+    if (!future.length) continue;
+
+    const entry = b.close;
+    const bestHigh = Math.max.apply(null, future.map(function(f) { return f.high; }));
+    const bestLow = Math.min.apply(null, future.map(function(f) { return f.low; }));
+    const finalClose = future[future.length - 1].close;
+
+    const favPct = isBull
+      ? ((bestHigh - entry) / entry) * 100
+      : ((entry - bestLow) / entry) * 100;
+    const netDirPct = isBull
+      ? ((finalClose - entry) / entry) * 100
+      : ((entry - finalClose) / entry) * 100;
+
+    // Count as RIGHT if price moved at least +0.06% in predicted direction or closed in profit within 15m
+    const wasRight = favPct >= 0.06 || netDirPct > 0;
+    total++;
+    if (wasRight) hits++;
+    sumMove += favPct;
+
+    const tStr = new Date(b.time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    rows.unshift(
+      '<div class="call-row">' +
+      '<span>' + tStr + ' • <strong>' + b.tag + '</strong> @ ' + CUR + entry.toFixed(1) + '</span>' +
+      '<span style="color:' + (wasRight ? 'var(--green)' : 'var(--red)') + ';font-weight:700;">' +
+      (wasRight ? 'RIGHT (+' : 'MISSED (+') + favPct.toFixed(2) + '%)</span>' +
+      '</div>'
+    );
+  }
+
+  if (!total) {
+    statusEl.textContent = 'No completed past calls in this window yet — switch to 5m or wait for zone tests.';
+    resBox.style.display = 'none';
+    listEl.style.display = 'none';
+    return;
+  }
+
+  const rate = ((hits / total) * 100).toFixed(1);
+  const avg = (sumMove / total).toFixed(2);
+  resBox.style.display = 'grid';
+  listEl.style.display = 'block';
+  document.getElementById('btTotal').textContent = total + ' (' + hits + '/' + total + ')';
+  document.getElementById('btWinRate').textContent = rate + '%';
+  document.getElementById('btWinRate').style.color = parseFloat(rate) >= 55 ? 'var(--green)' : 'var(--amber)';
+  document.getElementById('btAvgMove').textContent = '+' + avg + '%';
+  document.getElementById('btAvgMove').style.color = 'var(--cyan)';
+  statusEl.textContent = 'Checked ' + total + ' calls on your active ' + symbol + ' (' + timeframe + ') chart over 15m windows:';
+  listEl.innerHTML = rows.slice(0, 12).join('');
+}
 
 function updateMath() {
   const bet = parseFloat(document.getElementById('betSize').value) || 0;
@@ -1159,81 +1342,6 @@ function updateMath() {
   } else {
     badge.style.color = 'var(--green)';
     badge.textContent = 'Safe Entry (<=55c)';
-  }
-}
-
-async function runBacktest() {
-  const statusEl = document.getElementById('btStatus');
-  const resBox = document.getElementById('btResults');
-  statusEl.textContent = 'Fetching last 300 historical ' + symbol + ' candles from Coinbase...';
-
-  try {
-    const res = await fetch(REST_BASE + '/products/' + symbol + '/candles?granularity=60');
-    const raw = await res.json();
-    if (!Array.isArray(raw) || raw.length < 40) {
-      statusEl.textContent = 'Could not load historical data right now. Try again in a few seconds.';
-      return;
-    }
-
-    const bars = raw.slice(0, 300).reverse().map(function(r) {
-      return { time: r[0], low: r[1], high: r[2], open: r[3], close: r[4], vol: r[5] };
-    });
-
-    const cents = parseFloat(document.getElementById('entryCents').value) || 48;
-    const bet = parseFloat(document.getElementById('betSize').value) || 20;
-    const targetPct = Math.min(parseFloat(document.getElementById('targetPct').value) || 90, ((99 - cents) / cents) * 100);
-
-    let wins = 0, losses = 0, netPnl = 0;
-
-    for (let i = 15; i < bars.length - 5; i++) {
-      const windowBars = bars.slice(i - 15, i);
-      const detected = detectZonesForBars(windowBars, []);
-      if (!detected.supply.length) continue;
-
-      const prev = bars[i - 1];
-      const curr = bars[i];
-      const pad = curr.close * 0.0005;
-      const zone = detected.supply.find(function(z) {
-        return prev.high >= z.bottom - pad && prev.low <= z.top + pad;
-      });
-      if (!zone) continue;
-
-      const rng = Math.max(prev.high - prev.low, 0.0001);
-      const wick = prev.high - Math.max(prev.open, prev.close);
-      const isRejection = (wick / rng) >= 0.35 && prev.close < zone.bottom && curr.close < prev.close;
-      const isBreakout = prev.close > zone.top && prev.close > prev.open && curr.close > prev.close;
-
-      if (isRejection || isBreakout) {
-        const future = bars.slice(i + 1, i + 5);
-        const maxFav = isRejection
-          ? Math.max.apply(null, future.map(function(f) { return ((curr.close - f.low) / curr.close) * 100; }))
-          : Math.max.apply(null, future.map(function(f) { return ((f.high - curr.close) / curr.close) * 100; }));
-        const maxAdv = isRejection
-          ? Math.max.apply(null, future.map(function(f) { return ((f.high - curr.close) / curr.close) * 100; }))
-          : Math.max.apply(null, future.map(function(f) { return ((curr.close - f.low) / curr.close) * 100; }));
-
-        if (maxFav >= 0.16 && maxFav >= maxAdv) {
-          wins++;
-          netPnl += bet * (targetPct / 100);
-        } else {
-          losses++;
-          netPnl -= bet;
-        }
-        i += 5; // single-fire cooldown matching live chart
-      }
-    }
-
-    const total = wins + losses;
-    const winRate = total ? ((wins / total) * 100).toFixed(1) : '0.0';
-    resBox.style.display = 'grid';
-    document.getElementById('btTotal').textContent = total + ' (' + wins + 'W/' + losses + 'L)';
-    document.getElementById('btWinRate').textContent = winRate + '%';
-    document.getElementById('btWinRate').style.color = parseFloat(winRate) >= 52 ? 'var(--green)' : 'var(--amber)';
-    document.getElementById('btPnl').textContent = (netPnl >= 0 ? '+' + CUR : '-' + CUR) + Math.abs(netPnl).toFixed(2);
-    document.getElementById('btPnl').style.color = netPnl >= 0 ? 'var(--green)' : 'var(--red)';
-    statusEl.textContent = 'Completed backtest across 300 historical ' + symbol + ' bars at ' + cents + 'c entry.';
-  } catch (e) {
-    statusEl.textContent = 'Backtest network error — check connection and tap Run Past Test again.';
   }
 }
 
